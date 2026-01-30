@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <link rel="stylesheet" href="styles.css">
+    <nav class="nav">
+        <input type="text" placeholder="Enter Location" id = locationInput>
+        <button id="searchButton">Search</button>
+    </nav>
+    <div id = "content">
+        <div id = "temperature">12.5°C</div>
+        <div id = "location-container">
+            <div id = "location">Delhi</div>
+            <div id = "container">
+                <span class="time">9:15</span>
+                <span class="day">friday</span>
+                <span class="date">2026-01-30</span>
+        </div>
+        </div>
+        
+        <div id = "weather">
+            <div class="weather-status">
+                <div class="weather-icon">
+                    <img src="//cdn.weatherapi.com/weather/64x64/night/143.png" alt="">
+                </div>
+                <div class="weather-type">Sunny</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

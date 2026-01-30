@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+        }
+        #search-box{
+            margin: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+    <input id="search-box" type="text" placeholder="How to cook maggi">
+    <button type="submit" id="sub-btn">Search</button>
+    <script>
+        let submit = document.getElementById("sub-btn");
+        submit.addEventListener("click", () =>{
+        let searchQuery = document.getElementById("search-box").value.trim();
+        console.log("Trimed string: "+ searchQuery.trim());
+        console.log("Length of the string: "+ searchQuery.length);
+        console.log("Upper Case: " + searchQuery.toUpperCase());
+        console.log("Lower Case: "+ searchQuery.toLowerCase());
+        console.log(searchQuery.substring(6,16));
+        console.log("Contains  word functions: "+ searchQuery.includes("functions"));
+        console.log("Contains  word arrow: "+ searchQuery.includes("arrow"));
+        console.log("Contains  word iife: "+ searchQuery.includes("iife"));
+        console.log("Char at index 6: "+ searchQuery.charAt(6));
+        console.log("ASCII code of 1st char: "+ searchQuery.charCodeAt(0));
+        console.log("In-sensitive check for word Javascript: "+ searchQuery.toLowerCase().includes("javascript"));
+        });
+    </script>
+    <!-- <script>
+        let searchQuery = "Learn JavaScript Functions Arrow IIFE";
+        console.log("Trimed string: "+ searchQuery.trim());
+        console.log("Length of the string: "+ searchQuery.length);
+        console.log("Upper Case: " + searchQuery.toUpperCase());
+        console.log("Lower Case: "+ searchQuery.toLowerCase());
+        console.log(searchQuery.substring(6,16));
+        console.log("Contains  word functions: "+ searchQuery.includes("functions"));
+        console.log("Contains  word arrow: "+ searchQuery.includes("arrow"));
+        console.log("Contains  word iife: "+ searchQuery.includes("iife"));
+        console.log("Char at index 6: "+ searchQuery.charAt(6));
+        console.log("ASCII code of 1st char: "+ searchQuery.charCodeAt(0));
+        console.log("In-sensitive check for word Javascript: "+ searchQuery.toLowerCase().includes("javascript"));
+    </script>
+     -->
+</body>
+</html>
+
+

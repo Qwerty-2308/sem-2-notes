@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#locationInput {
+    background-color: slategray;
+    ;
+    border:2px solid white;
+}
+::placeholder {
+    color: white;
+    padding: 0.5rem;
+}
+.nav {
+    height:100px;
+    display: flex;
+    justify-content: center;
+    background-color:slategray ;
+    align-items: center;
+    gap: 1rem;
+}
+#content {
+    color: white;
+    height: calc(100vh - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: darkslategray;
+    gap:1rem;
+}
+#weather {
+    display: flex;  
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
