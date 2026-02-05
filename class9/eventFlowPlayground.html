@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Flow Playground</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Flow Playground</title>
+    <style>
+        body {
+            padding: 40px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        #grandparent {
+            background-color: salmon;
+            padding: 25px;
+            padding-top: 45px;
+            border-radius: 10px;
+            width: 800px;
+            position: relative;
+        }
+
+
+        #parent {
+            background-color: lightblue;
+            padding: 80px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .box-label {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .parent-label {
+            position: static;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #child {
+            background-color: rgb(26, 210, 131);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .encloser{
+            display:flex;
+            justify-content: space-around;
+            align-items: space-evenly;
+        }
+        #EventLog{
+            border: 2px solid black;
+            height: 300px;
+            width:200px;
+            border-radius: 5%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Flow Playground</h1>
+    <p class="subtitle">Demonstrating Capturing, Bubbling & Propagation Control</p>
+    <div class="encloser">
+    <div id="grandparent">
+        <div class="box-label">Grandparent</div>
+        <div id="parent">
+            <div class="parent">Parent</div>
+            <button id="child">Click Me</button>
+        </div>
+    </div>
+    <div id="EventLog" scroll="auto">
+        <h3>Event Log</h3>
+    </div>
+
+</body>
+</html>
+
+    </div>
+    <script>
+        const grandparent = document.querySelector('#grandparent');
+        const parent = document.querySelector('#parent');
+        const child = document.getElementById('child');
+        const eventLog = document.getElementById('EventLog');      
+        function logEvent(phase, element) {
+            const logEntry = document.createElement('p');
+            logEntry.textContent = `${element} - ${phase}`;
+            eventLog.appendChild(logEntry);
+        }
+
+        grandparent.addEventListener('click',function (e) {
+            logEvent('capturing', 'Grandparent');
+        }, true);
+
+        grandparent.addEventListener('click',function (e){
+            logEvent('bubbling', 'Grandparent');
+        })
+
+        parent.addEventListener('click',function (e) {
+            logEvent('capturing', 'Parent');
+        }, true);
+
+        parent.addEventListener('click',function (e){
+            logEvent('bubbling', 'Parent');
+        })
+
+        child.addEventListener('click',function (e) {
+            logEvent('capturing', 'Child');
+        }, true);
+
+        child.addEventListener('click',function (e){
+            logEvent('bubbling', 'Child');
+        })
+    </script>
+</body>
+</html>
